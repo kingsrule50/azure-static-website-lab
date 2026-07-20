@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deployed · Chinedu — Cloud Security Engineer</title>
+<style>
+  :root {
+    --bg: #0d1420;
+    --panel: #131c2c;
+    --line: #223047;
+    --text: #d7e0ee;
+    --dim: #7d8ca3;
+    --azure: #4da3ff;
+    --ok: #46d68c;
+    --mono: "SFMono-Regular", "Cascadia Code", Consolas, Menlo, monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+  .receipt {
+    width: 100%;
+    max-width: 640px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--dim);
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); }
+  .dot.pulse { animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .dot.pulse { animation: none; } }
+  .body { padding: 28px 24px 24px; }
+  h1 { font-size: 26px; font-weight: 600; letter-spacing: -.3px; }
+  h1 span { color: var(--azure); }
+  .sub { color: var(--dim); margin: 8px 0 26px; font-size: 15px; line-height: 1.5; }
+  .chain {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 2.1;
+    border-left: 2px solid var(--line);
+    padding-left: 16px;
+    margin-bottom: 26px;
+  }
+  .chain b { color: var(--azure); font-weight: 600; }
+  .chain .ok { color: var(--ok); }
+  .facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 26px;
+  }
+  .fact { background: var(--panel); padding: 12px 14px; }
+  .fact .k { font-size: 11px; letter-spacing: .8px; text-transform: uppercase; color: var(--dim); }
+  .fact .v { font-family: var(--mono); font-size: 13.5px; margin-top: 4px; }
+  .foot { font-size: 13.5px; color: var(--dim); line-height: 1.6; }
+  .foot a { color: var(--azure); text-decoration: none; }
+  .foot a:hover, .foot a:focus-visible { text-decoration: underline; outline-offset: 3px; }
+  @media (max-width: 480px) { .facts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <main class="receipt">
+    <div class="bar"><span class="dot pulse"></span> live &nbsp;·&nbsp; azure blob storage &nbsp;·&nbsp; $web</div>
+    <div class="body">
+      <h1>This page is a <span>deployment receipt</span>.</h1>
+      <p class="sub">You're reading a static site served from Azure Blob Storage.
+      No web server, no VM — and no human clicked "upload." Here's the chain that put it here:</p>
+
+      <div class="chain">
+        <div>git push <b>main</b> <span class="ok">✔</span></div>
+        <div>├─ GitHub Actions triggered <span class="ok">✔</span></div>
+        <div>├─ Azure login via <b>OIDC federation</b> — zero stored secrets <span class="ok">✔</span></div>
+        <div>├─ az storage blob upload-batch → <b>$web</b> <span class="ok">✔</span></div>
+        <div>└─ served over HTTPS · TLS 1.2 minimum <span class="ok">✔</span></div>
+      </div>
+
+      <div class="facts">
+        <div class="fact"><div class="k">Infrastructure</div><div class="v">Terraform (azurerm ~> 4.0)</div></div>
+        <div class="fact"><div class="k">State</div><div class="v">Remote · Azure Storage</div></div>
+        <div class="fact"><div class="k">Content delivery</div><div class="v">GitHub Actions CI/CD</div></div>
+        <div class="fact"><div class="k">Auth model</div><div class="v">Entra ID · least privilege</div></div>
+      </div>
+
+      <p class="foot">Built by <strong>Chinedu</strong>, Cloud Security Engineer — CISA · Security+ · SC-401.<br>
+      Source, architecture diagram, and full write-up:
+      <a href="https://github.com/kingsrule50/azure-static-website-lab">github.com/kingsrule50/azure-static-website-lab</a></p>
+    </div>
+  </main>
+</body>
+</html>

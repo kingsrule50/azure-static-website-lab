@@ -1,0 +1,42 @@
+name: Deploy Static Website
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+  workflow_dispatch: {}
+
+permissions:
+  id-token: write # required for OIDC federation with Azure — no stored secrets
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Azure login (OIDC — no client secret)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Upload site content to $web container
+        run: |
+          az storage blob upload-batch \
+            --account-name "${{ vars.STORAGE_ACCOUNT }}" \
+            --destination '$web' \
+            --source site \
+            --auth-mode login \
+            --overwrite
+
+      - name: Show site URL
+        run: |
+          echo "Deployed to:"
+          az storage account show \
+            --name "${{ vars.STORAGE_ACCOUNT }}" \
+            --query "primaryEndpoints.web" -o tsv
